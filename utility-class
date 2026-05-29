@@ -1,0 +1,65 @@
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Reflection.Metadata;
+using System.Xml.Linq;
+
+
+class Program
+{
+
+    static void Main(string[] args)
+    {
+        Console.Write("Enter Car Name : ");
+        Utility.Name = Console.ReadLine();
+        Console.Write("Enter Model : ");
+        Utility.Model = Console.ReadLine();
+
+        Utility.makeCarObject();
+    }
+ 
+}
+
+static class Utility
+{
+    public static int idOfCars { get; set; } = 0;
+    public static string Name { get; set; }
+
+    public static string Model { get; set; }
+
+    public static List<Car> cars = new List<Car>();
+
+
+    public static void makeCarObject()
+    {
+        Car car = new Car(idOfCars, Name, Model);
+        cars.Add(car);
+        Console.WriteLine(car);
+        idOfCars++;
+    }
+
+}
+
+
+class Vehicle { }
+
+
+class Car : Vehicle
+{
+
+    public int Id { get; set; }
+    public string Name { get; set; }
+
+    public string Model { get; set; }
+
+    public Car(int Id, string Name, string Model)
+    {
+        this.Name = Name;
+        this.Model = Model;
+        this.Id = Id;
+    }
+    public override string ToString()
+    {
+        return $"ID : {Id} , The vehicle is {Name}";
+    }
+}
